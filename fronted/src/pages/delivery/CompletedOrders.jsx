@@ -1,0 +1,3 @@
+import { useCompletedDeliveryOrders } from "../../hooks/delivery/useDeliveryOrders.js";
+import DeliveryOrderTable from "../../components/delivery/DeliveryOrderTable.jsx";
+export default function CompletedOrders() { const {data=[],isLoading,isError}=useCompletedDeliveryOrders(); return <div className="space-y-5"><div><h1 className="text-2xl font-bold">Completed Deliveries</h1><p className="text-sm text-slate-500">Your successfully delivered orders.</p></div>{isLoading?<p>Loading history...</p>:isError?<p className="text-red-500">Could not load history.</p>:<DeliveryOrderTable orders={data} completed/>}</div>; }

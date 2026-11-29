@@ -1,0 +1,2 @@
+import { PackageOpen } from "lucide-react";
+export default function DeliveryEmptyState({ title="No orders found", message="New assigned orders will appear here." }) { return <div className="rounded-2xl border border-dashed border-slate-300 px-6 py-14 text-center dark:border-slate-700"><PackageOpen className="mx-auto mb-3 text-slate-400" size={34}/><h3 className="font-semibold">{title}</h3><p className="mt-1 text-sm text-slate-500">{message}</p></div>; }

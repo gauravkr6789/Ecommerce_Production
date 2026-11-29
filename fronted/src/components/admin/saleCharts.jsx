@@ -1,0 +1,10 @@
+import { useQuery } from "@tanstack/react-query";
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
+import { getAdminMonthlySales } from "../../services/admin.service.js";
+
+const monthNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+export default function SalesChart() {
+ const {data=[],isLoading,isError}=useQuery({queryKey:["admin","monthly-sales"],queryFn:getAdminMonthlySales});
+ const chartData=data.map(row=>({month:`${monthNames[(row._id?.month||1)-1]} ${row._id?.year || ""}`,revenue:row.revenue||0,orders:row.orders||0}));
+ return <div className="h-72 w-full">{isLoading?<div className="grid h-full place-items-center text-sm text-slate-500">Loading sales data...</div>:isError?<div className="grid h-full place-items-center text-sm text-red-500">Unable to load sales analytics.</div>:chartData.length===0?<div className="grid h-full place-items-center text-sm text-slate-500">No paid sales data yet.</div>:<ResponsiveContainer width="100%" height="100%"><AreaChart data={chartData} margin={{top:10,right:10,left:0,bottom:0}}><defs><linearGradient id="revenueGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#6366f1" stopOpacity={0.3}/><stop offset="100%" stopColor="#6366f1" stopOpacity={0.02}/></linearGradient></defs><CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--chart-grid,#e5e7eb)"/><XAxis dataKey="month" axisLine={false} tickLine={false} tick={{fill:"var(--chart-text,#9ca3af)",fontSize:12}}/><YAxis axisLine={false} tickLine={false} tick={{fill:"var(--chart-text,#9ca3af)",fontSize:12}} tickFormatter={v=>`₹${Math.round(v/1000)}k`}/><Tooltip formatter={v=>[`₹${Number(v).toLocaleString("en-IN")}`,"Revenue"]} contentStyle={{backgroundColor:"var(--chart-tooltip-bg,#fff)",border:"1px solid var(--chart-tooltip-border,#e5e7eb)",borderRadius:12,color:"var(--chart-tooltip-text,#111827)"}}/><Area type="monotone" dataKey="revenue" stroke="#6366f1" strokeWidth={3} fill="url(#revenueGradient)"/></AreaChart></ResponsiveContainer>}</div>;
+}

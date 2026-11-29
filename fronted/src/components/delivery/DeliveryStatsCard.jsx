@@ -1,0 +1,4 @@
+export default function DeliveryStatsCard({ label, value, icon: Icon, tone="indigo" }) {
+ const tones={indigo:"bg-indigo-100 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300",blue:"bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300",amber:"bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300",green:"bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"};
+ return <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div className="flex items-center justify-between"><p className="text-sm text-slate-500 dark:text-slate-400">{label}</p><span className={`rounded-xl p-3 ${tones[tone]}`}><Icon size={20}/></span></div><p className="mt-3 text-3xl font-bold">{value}</p></div>;
+}

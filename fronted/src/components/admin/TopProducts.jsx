@@ -1,0 +1,7 @@
+import { useQuery } from "@tanstack/react-query";
+import { getAdminTopProducts } from "../../services/admin.service.js";
+
+export default function TopProducts() {
+  const { data = [], isLoading, isError } = useQuery({ queryKey: ["admin", "top-products"], queryFn: getAdminTopProducts });
+  return <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"><div className="border-b border-slate-100 p-5 dark:border-slate-800"><h2 className="font-bold">Top selling products</h2><p className="text-xs text-slate-500">Ranked by quantities in successful paid orders</p></div>{isLoading?<p className="p-6 text-sm text-slate-500">Loading products...</p>:isError?<p className="p-6 text-sm text-red-500">Unable to load top products.</p>:data.length===0?<p className="p-6 text-sm text-slate-500">No paid product sales yet.</p>:<div className="divide-y dark:divide-slate-800">{data.map((product,index)=><div key={product._id} className="flex items-center justify-between gap-4 p-4"><div className="flex min-w-0 items-center gap-3"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-indigo-50 text-xs font-bold text-indigo-600 dark:bg-indigo-500/10">{index+1}</span><div className="min-w-0"><p className="truncate text-sm font-semibold">{product.name}</p><p className="text-xs text-slate-500">{product.soldCount} units sold</p></div></div><p className="shrink-0 text-sm font-semibold">₹{Number(product.revenue||0).toLocaleString("en-IN")}</p></div>)}</div>}</section>;
+}
