@@ -116,18 +116,19 @@ const Navbar = () => {
           </button>
 
           {/* Wishlist */}
-          <Link to="/wishlist" className="relative hidden sm:block">
-            <Heart
-              size={24}
-              className="text-gray-700 dark:text-gray-200 hover:text-red-500 transition"
-            />
+          {/* Wishlist */}
+<Link to="/wishlist" className="relative block">
+  <Heart
+    size={24}
+    className="text-gray-700 dark:text-gray-200 hover:text-red-500 transition"
+  />
 
-            {wishlistCount > 0 && (
-              <span className="absolute -right-2 -top-2 flex h-5 min-w-5 px-1 items-center justify-center rounded-full bg-red-500 text-xs text-white">
-                {wishlistCount}
-              </span>
-            )}
-          </Link>
+  {wishlistCount > 0 && (
+    <span className="absolute -right-2 -top-2 flex h-5 min-w-5 px-1 items-center justify-center rounded-full bg-red-500 text-xs text-white">
+      {wishlistCount}
+    </span>
+  )}
+</Link>
 
           {/* Cart */}
           <Link to="/cart" className="relative">
