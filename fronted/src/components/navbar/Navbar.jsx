@@ -11,10 +11,6 @@ import useWishlist from "../../hooks/wishlist/useWishlist";
 const Navbar = () => {
   const { user } = useAuth();
 
-  console.log("navbar component rener ")
-
-  console.log("user:",user)
-  console.log("avtar",user.avatar)
   const { data: carts } = useCart();
   const { wishlist } = useWishlist();
   const { theme, toggletheme } = useTheme();
