@@ -539,6 +539,7 @@ export const sendDeliveryOTP = async (req, res) => {
     await order.save();
 
     const emailResult = await sendEmail({
+      
       to: customer.email,
       subject: "Your Delivery Verification OTP",
       html: `
