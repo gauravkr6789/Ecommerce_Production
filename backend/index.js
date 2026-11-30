@@ -10,6 +10,7 @@ import passport from "./services/passport.js";
 import initializeSocket from "./socket/socket.js";
 import { releaseExpiredOrderReservations } from "./utils/inventory/orderInventory.js";
 
+
 import authRouter from "./router/userrouter.js";
 import productRouter from "./router/productRouter.js";
 import cartRouter from "./router/cartRouter.js";
@@ -25,6 +26,9 @@ import Addressrouter from "./router/address.router.js";
 import invoiceRouter from "./router/invoice.router.js";
 import deliveryRouter from "./router/delivery.router.js";
 import refundRouter from "./router/refund.router.js";
+import { verifyEmailConnection } from "./services/email.services.js"
+
+
 
 const app = express();
 const server = http.createServer(app);
@@ -64,6 +68,8 @@ app.use(session({
   saveUninitialized: false,
   cookie: { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: 24 * 60 * 60 * 1000 },
 }));
+
+verifyEmailConnection();
 app.use(passport.initialize());
 app.use(passport.session());
 app.use("/uploads", express.static(path.join(__dirname, "public", "uploads"), { maxAge: process.env.NODE_ENV === "production" ? "1d" : 0, index: false }));
@@ -83,6 +89,7 @@ app.use("/api/address", Addressrouter);
 app.use("/api/invoice", invoiceRouter);
 app.use("/api/delivery", deliveryRouter);
 app.use("/api/refund", refundRouter);
+
 
 app.use((_req, res) => res.status(404).json({ success: false, message: "API endpoint not found" }));
 app.use((error, _req, res, _next) => {
