@@ -6,7 +6,7 @@ import {
   updateProduct,
   deleteProduct,
 } from "../controller/product.controller.js";
-import { upload } from "../services/multer.middleware.js";
+import { uploadToCloudinary } from "../services/cloudinary.fileupload.js";
 import isAuthenticated from "../middleware/authmiddleware.js";
 import isAdmin from "../middleware/adminMiddleware.js";
 const productRouter = express.Router();
@@ -14,7 +14,7 @@ productRouter.post(
   "/add-product",
   isAuthenticated,
   isAdmin,
-  upload.array("images", 2),
+  uploadToCloudinary.array("images", 2),
   addProduct,
 );
 productRouter.get("/get-all-Product", getAllProduct);
