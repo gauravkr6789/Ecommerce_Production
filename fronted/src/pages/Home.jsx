@@ -9,9 +9,7 @@ import Loader from "../components/ui/Loader";
 import { useProducts } from "../hooks/product/useProduct.js";
 
 const Home = () => {
-  console.log("home component render")
   const { data, isLoading, isError } = useProducts();
-  console.log("data:",data)
 
   const [selectedCategory, setSelectedCategory] = useState("all");
 
@@ -23,8 +21,6 @@ const Home = () => {
       products.map((product) => product.category?.name || "Uncategorized"),
     ),
   ];
-
-  console.log("products:",products)
 
   const filteredProducts =
     selectedCategory === "all"

@@ -108,15 +108,6 @@ export const adminDeliveryPartner = async (req, res) => {
     const assignmentEmail = await sendOrderStatusEmail(order, "assigned");
     if (!assignmentEmail.success) console.error("Delivery assignment email failed:", assignmentEmail.message);
 
-    // Send the delivery partner a separate assignment notice; never include customer OTP here.
-    const partnerEmail = await sendEmail({
-      to: deliveryPartner.email,
-      subject: "New delivery assignment",
-      html: `<div style="font-family:Arial,sans-serif"><h2>New delivery assigned</h2><p>Hello ${String(deliveryPartner.username || "Delivery Partner").replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char])},</p><p>You have a new order assignment.</p><p><b>Order ID:</b> ${order._id}</p><p><b>Order amount:</b> Rs. ${Number(order.totalAmount || 0).toFixed(2)}</p><p>Please sign in to your delivery dashboard to view the customer and delivery details.</p></div>`,
-      text: `You have a new delivery assignment. Order ID: ${order._id}. Sign in to your delivery dashboard for details.`,
-    });
-    if (!partnerEmail.success) console.error("Delivery partner assignment email failed:", partnerEmail.message);
-
     // Notify assigned delivery partner
     const io = getIO();
 

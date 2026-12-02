@@ -97,11 +97,6 @@ const productSchema = new mongoose.Schema(
   }
 );
 
-// Support the customer catalogue's common category and newest-first queries.
-productSchema.index({ isActive: 1, category: 1, createdAt: -1 });
-productSchema.index({ isActive: 1, brand: 1 });
-productSchema.index({ isActive: 1, name: 1 });
-
 productSchema.pre("save", function () {
   if (!this.slug) {
     this.slug =

@@ -173,11 +173,9 @@ export const updateOrderStatus = async (req, res) => {
 // Get All Products
 export const getAllProductsAdmin = async (req, res) => {
   try {
-    const products = await Product.find({ isActive: true })
-      .populate("category", "name")
-      .sort({
-        createdAt: -1,
-      });
+    const products = await Product.find().populate("category", "name").sort({
+      createdAt: -1,
+    });
 
     return res.status(200).json({
       success: true,
