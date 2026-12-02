@@ -262,6 +262,18 @@ export const resetPassword = async (req, res) => {
 
     await user.save();
 
+    // Notify the account owner after a successful password change.
+    const safeUsername = String(user.username || "Customer").replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    })[char]);
+    const confirmationEmail = await sendEmail({
+      to: user.email,
+      subject: "Your password was changed",
+      html: `<div style="font-family:Arial,sans-serif"><h2>Password changed successfully</h2><p>Hello ${safeUsername},</p><p>Your account password was changed successfully. If you did not make this change, please contact support immediately.</p></div>`,
+      text: "Your account password was changed successfully. If you did not make this change, please contact support immediately.",
+    });
+    if (!confirmationEmail.success) console.error("Password change notification failed:", confirmationEmail.message);
+
     return res.status(200).json({
       success: true,
       message: "Password reset successfully",

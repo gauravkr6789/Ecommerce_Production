@@ -8,6 +8,7 @@ import { toast } from "react-toastify";
 import { getAssetUrl } from "../../utils/getAssetUrl.js";
 
 const ProductCard = ({ product }) => {
+  
   const navigate = useNavigate();
   const { user } = useAuth();
 
@@ -71,6 +72,8 @@ const ProductCard = ({ product }) => {
 
   // IMAGE URL
   const imageUrl = getAssetUrl(images?.[0]);
+  console.log("image-url:",imageUrl)
+
 
   return (
     <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-500 hover:-translate-y-2 hover:border-indigo-200 hover:shadow-2xl hover:shadow-indigo-100/60 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-indigo-800 dark:hover:shadow-indigo-950/30">

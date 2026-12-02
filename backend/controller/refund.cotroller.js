@@ -291,10 +291,14 @@ export const rejectRefund = async (req, res) => {
     const rejectedOrder = await Order.findById(refund.order);
     const customer = await User.findById(refund.user).select("email username");
     if (customer?.email) {
+      const safeUsername = String(customer.username || "Customer").replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      })[char]);
       const emailResult = await sendEmail({
         to: customer.email,
         subject: "Refund request update",
-        html: `<p>Hi ${customer.username || "Customer"},</p><p>Your refund request for order ${rejectedOrder?._id || refund.order} was rejected by the store.</p>`,
+        html: `<p>Hi ${safeUsername},</p><p>Your refund request for order ${rejectedOrder?._id || refund.order} was rejected by the store.</p>`,
+        text: `Your refund request for order ${rejectedOrder?._id || refund.order} was rejected by the store.`,
       });
       if (!emailResult.success) console.error("Refund rejection email failed:", emailResult.message);
     }

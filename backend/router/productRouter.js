@@ -15,7 +15,7 @@ productRouter.post(
   isAuthenticated,
   isAdmin,
   upload.array("images", 2),
-  addProduct,
+  addProduct
 );
 productRouter.get("/get-all-Product", getAllProduct);
 productRouter.get(`/get-ProductById/:id`, getProductById);

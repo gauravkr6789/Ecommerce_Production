@@ -58,9 +58,6 @@ const AdminNavbar = ({ setOpen }) => {
       {/* Right Section */}
       <div className="flex items-center gap-2 sm:gap-4">
 
-       
-
-       
 
         {/* Theme Toggle */}
         <button
