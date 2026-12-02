@@ -102,6 +102,11 @@ app.use((error, _req, res, _next) => {
   return res.status(status).json({ success: false, message: status === 413 ? "Request payload is too large" : "Internal server error" });
 });
 
+console.log('cloud-name:', process.env.CLOUDINARY_CLOUD_NAME)
+console.log('api-key:', process.env.CLOUDINARY_API_KEY)
+console.log('cloud-apisecret:', process.env.CLOUDINARY_API_SECRET)
+
+
 const startServer = async () => {
   try {
     if (!process.env.JWT_SECRET_KEY || process.env.JWT_SECRET_KEY.length < 32) throw new Error("JWT_SECRET_KEY must be configured with at least 32 characters");
