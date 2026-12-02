@@ -171,11 +171,17 @@ export const updateOrderStatus = async (req, res) => {
 };
 
 // Get All Products
+
+// Get All Active Products - Admin
 export const getAllProductsAdmin = async (req, res) => {
   try {
-    const products = await Product.find().populate("category", "name").sort({
-      createdAt: -1,
-    });
+    const products = await Product.find({
+      isActive: true,
+    })
+      .populate("category", "name")
+      .sort({
+        createdAt: -1,
+      });
 
     return res.status(200).json({
       success: true,
@@ -183,6 +189,8 @@ export const getAllProductsAdmin = async (req, res) => {
       data: products,
     });
   } catch (error) {
+    console.error("Admin products fetch error:", error);
+
     return res.status(500).json({
       success: false,
       message: error.message,
@@ -190,6 +198,7 @@ export const getAllProductsAdmin = async (req, res) => {
     });
   }
 };
+
 
 // Monthly Sales
 export const getMonthlySales = async (req, res) => {
