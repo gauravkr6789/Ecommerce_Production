@@ -93,7 +93,7 @@ app.use("/api/refund", refundRouter);
 
 app.use((_req, res) => res.status(404).json({ success: false, message: "API endpoint not found" }));
 app.use((error, _req, res, _next) => {
-  console.error("Request error:", error.message);
+
   if (error.message === "Origin is not allowed by CORS") return res.status(403).json({ success: false, message: "Origin is not allowed" });
   if (error.code === "LIMIT_FILE_SIZE") return res.status(413).json({ success: false, message: "Uploaded image exceeds the 5 MB limit" });
   if (error.code?.startsWith("LIMIT_")) return res.status(400).json({ success: false, message: "Invalid file upload" });
