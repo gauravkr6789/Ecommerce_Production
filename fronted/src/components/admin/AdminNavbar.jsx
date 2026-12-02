@@ -58,28 +58,9 @@ const AdminNavbar = ({ setOpen }) => {
       {/* Right Section */}
       <div className="flex items-center gap-2 sm:gap-4">
 
-        {/* Search */}
-        <div className="hidden items-center gap-2 rounded-xl bg-gray-50 px-3 py-2 dark:bg-gray-800 md:flex">
-          <Search size={17} className="text-gray-400" />
+       
 
-          <input
-            placeholder="Search anything..."
-            className="w-40 bg-transparent text-sm text-gray-800 outline-none placeholder:text-gray-400 dark:text-gray-100"
-          />
-
-          <span className="text-xs text-gray-400">
-           
-          </span>
-        </div>
-
-        {/* Notifications */}
-        <button
-          className="relative rounded-xl p-2 text-gray-500 transition hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
-          aria-label="Notifications"
-        >
-          <Bell size={20} />
-          <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500" />
-        </button>
+       
 
         {/* Theme Toggle */}
         <button
